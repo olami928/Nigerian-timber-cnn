@@ -34,8 +34,8 @@ coverage/
 # Training artifacts (large model files, evaluation outputs)
 artifacts/
 
-# Notebooks (Colab training notebooks, not needed for deployment)
-notebooks/
+# Research notebooks are version-controlled; temporary checkpoints are ignored above.
+# Keep original image data and training artifacts outside the public repository.
 
 # Android signing (never commit)
 *.jks
