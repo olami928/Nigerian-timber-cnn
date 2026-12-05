@@ -94,6 +94,10 @@ The website prominently displays this limitation on the Identify screen.
 
 ---
 
+## CPU-only development (primary new experiment)
+
+The current research workflow does **not require a GPU or Google Colab**. The [Android Kaggle CPU guide](docs/kaggle-cpu-android.md) and [CPU-first guide](docs/cpu-first-workflow.md) cover a frozen ShuffleNetV2/ResNet18 feature-extraction baseline, resumable per-photo feature caching, a 29-class logistic regression head, and an explicitly separated validation/final-test protocol. It uses the approved original-photo split and never modifies the 900 source photographs. It is a **new exploratory research model**, not an ONNX replacement or an accuracy claim. On a CPU-only environment run `python -m src.cpu_photo_baseline --audit-only` without accessing private images. Training itself requires secure access to the Drive dataset from the chosen CPU runtime. The existing Colab/GPU training notebook is retained as an optional historical path, not a requirement.
+
 ## Held-out-photo experiments
 
 The owner-approved [photo-level protocol](docs/photo-level-protocol.md) reports 29-class coverage, exact-hash checks and specimen overlap. Open the [mobile training notebook](notebooks/mobile_training.ipynb) in Colab from Android to verify Drive images and run controlled baseline experiments. Historical specimen-level results remain reported separately.
