@@ -1,13 +1,11 @@
-# Timber ID project: instructions for coding agents
+# Timber ID project instructions
 
-The full instructions are in @AGENT_BRIEF_timber_id.md. Read that file completely before doing anything.
+The [research audit and decision log](docs/research-audit.md) records the owner's current instructions for new experiments. The [original project brief](AGENT_BRIEF_timber_id.md) describes the historical specimen-level study. Preserve historical files, splits, results, checkpoints and records.
 
-Short rules (the brief has the detail):
-
-- Work in phases P0 to P6 and STOP after each one. Wait for the owner to say "go".
-- Never invent citations, species names, uses, or results. If something is missing, ask.
-- Never modify or delete the image data. Keep a backup before changing anything.
-- Models: ShuffleNetV2 (primary) and ResNet18 (comparison). MobileNetV2 must never appear.
-- Splits are by specimen, not by image. Run the leak audit for every fold.
-- Return and show only valid documented uses from `species_enduse.json`.
-- Start with Phase 0 only: summarise the notebook, list conflicts and open questions, then stop.
+- Keep the approved undergraduate research topic and canonical class order.
+- Keep original photographs read-only. Leave large data and checkpoints in Drive.
+- Work on development branches and use focused pull requests. Never merge automatically.
+- Audit every split for photo, group and exact-duplicate leakage. Report image-group recognition separately from independent-specimen recognition.
+- Begin new comparisons with ShuffleNetV2 and ResNet18. Additional architectures, including their proposed feature fusion, may be investigated after establishing baselines.
+- Use the validation set for model selection and reserve the final holdout for evaluation.
+- Return documented uses from the approved lookup table. Never invent citations, species names, uses or results.

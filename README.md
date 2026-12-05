@@ -1,6 +1,6 @@
 # Nigerian Timber ID
 
-A research prototype for identifying 29 Nigerian timber species from photographs of **transverse (cut end-grain)** wood surfaces, built as a Master's thesis project at the University of Ibadan.
+A research prototype for identifying 29 Nigerian timber species from photographs of **transverse (cut end-grain)** wood surfaces, developed as undergraduate final-year research at the University of Ibadan.
 
 - **Primary model**: ShuffleNetV2 (~1.5M parameters, ~6 MB ONNX export)
 - **Comparison model**: ResNet18 (~11.3M parameters)
@@ -33,7 +33,7 @@ The website prominently displays this limitation on the Identify screen.
 ## Project Structure
 
 ```
-/home/dimeji/Nigerian-timber-cnn/
+Nigerian-timber-cnn/
 ├── README.md                          # This file
 ├── vercel.json                        # Vercel deployment config
 ├── requirements.txt                   # Python dependencies (training/evaluation)
@@ -114,7 +114,7 @@ The website prominently displays this limitation on the Identify screen.
 ### Dataset
 - 900 images, 29 species, 45 specimens
 - All hardwoods; transverse/end-grain surface only
-- Splits are **specimen-grouped 3-fold cross-validation** (no specimen appears in more than one split role)
+- Splits are **specimen-grouped 3-fold cross-validation** with region-group validation inside training specimens and separate within-specimen results
 - Leak audit: PASSED for all 3 folds
 
 ---
@@ -211,7 +211,8 @@ python -m unittest discover tests/ -v
 
 ### Training (requires GPU — Colab recommended)
 The local machine has CPU-only PyTorch. Full training runs on Colab:
-- `notebooks/colab_training.ipynb` — resume-safe training workflow
+- The historical Colab training notebook is stored in the project’s Google Drive.
+- [Dataset preflight](notebooks/dataset_preflight.ipynb) checks the Drive images against the manifest before any new training.
 - `configs/default.yaml` — regularized training recipe
 - `configs/legacy.yaml` — original notebook-matched recipe
 ```
@@ -265,11 +266,11 @@ tests/test_train.py    - Training pipeline (13 tests)
 
 ---
 
-## Thesis Context
+## Research context
 
-**Thesis**: *Evaluation of Machine Learning Adaptability as an Image-Based Tool for Identifying Nigerian Timber Species and Probable End-Uses*
+**Approved research topic** — *Image-Based Identification of Commercial Timber Species and Their Probable End-Uses in Ibadan Wood Markets Using Transfer Learning*
 
-**Owner**: Dimeji (Alabi Oladimeji Taofeek), B.Sc. Wood Products Engineering, University of Ibadan
+**Owner**: Dimeji (Alabi Oladimeji Taofeek), B.Sc. Wood and Biomaterials Engineering, University of Ibadan
 
 **Species names follow**: Keay (1989), *Trees of Nigeria*
 
@@ -281,7 +282,7 @@ tests/test_train.py    - Training pipeline (13 tests)
 
 ## Contributing
 
-This is a thesis research project. The primary model architecture, species list, and evaluation methodology are locked per the project brief. Changes to these require owner approval.
+The historical experiment follows the original project brief. The [research audit and decision log](docs/research-audit.md) documents the separate group-aware protocol, planned architecture comparisons, and dataset checks.
 
 ### Before modifying
 1. Read `AGENT_BRIEF_timber_id.md` (full project rules)
