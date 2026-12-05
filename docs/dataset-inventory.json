@@ -1,0 +1,174 @@
+{
+  "source_commit": "9b5e73a7f52e403bafbba6720fe4d4ea9b3c2fde",
+  "verification": "Committed metadata and Drive filename inventory. Image bytes were not opened.",
+  "images": 900,
+  "classes": 29,
+  "specimens": 45,
+  "groups": 162,
+  "unique_recorded_hashes": 900,
+  "off_grid": 0,
+  "rectangular_source_patches": 785,
+  "median_source_patch_wh": [
+    150,
+    200
+  ],
+  "drive": {
+    "missing_filenames_after_aliases": 0,
+    "extra_images_by_folder": {
+      "afara": 37
+    },
+    "folder_aliases": {
+      "arere": "arere1",
+      "teak": "teak1"
+    },
+    "manifest_text_matches": true,
+    "splits_text_matches": true
+  },
+  "class_distribution": {
+    "afara": {
+      "images": 50,
+      "specimens": 2,
+      "groups": 8
+    },
+    "agboin": {
+      "images": 11,
+      "specimens": 1,
+      "groups": 3
+    },
+    "apa": {
+      "images": 9,
+      "specimens": 1,
+      "groups": 3
+    },
+    "araba": {
+      "images": 55,
+      "specimens": 2,
+      "groups": 8
+    },
+    "arere": {
+      "images": 19,
+      "specimens": 2,
+      "groups": 6
+    },
+    "awun": {
+      "images": 75,
+      "specimens": 3,
+      "groups": 12
+    },
+    "ayin": {
+      "images": 38,
+      "specimens": 2,
+      "groups": 7
+    },
+    "ayunre": {
+      "images": 67,
+      "specimens": 2,
+      "groups": 8
+    },
+    "emido": {
+      "images": 7,
+      "specimens": 1,
+      "groups": 2
+    },
+    "epin": {
+      "images": 36,
+      "specimens": 1,
+      "groups": 4
+    },
+    "epu": {
+      "images": 7,
+      "specimens": 1,
+      "groups": 2
+    },
+    "gmelina": {
+      "images": 21,
+      "specimens": 1,
+      "groups": 4
+    },
+    "ire": {
+      "images": 39,
+      "specimens": 1,
+      "groups": 4
+    },
+    "iroko": {
+      "images": 35,
+      "specimens": 2,
+      "groups": 6
+    },
+    "irugba": {
+      "images": 25,
+      "specimens": 2,
+      "groups": 8
+    },
+    "ita": {
+      "images": 40,
+      "specimens": 2,
+      "groups": 7
+    },
+    "iya": {
+      "images": 14,
+      "specimens": 1,
+      "groups": 4
+    },
+    "iyeye": {
+      "images": 15,
+      "specimens": 1,
+      "groups": 4
+    },
+    "laoro": {
+      "images": 51,
+      "specimens": 2,
+      "groups": 8
+    },
+    "mahogany": {
+      "images": 53,
+      "specimens": 1,
+      "groups": 4
+    },
+    "mango": {
+      "images": 7,
+      "specimens": 1,
+      "groups": 2
+    },
+    "obi": {
+      "images": 28,
+      "specimens": 2,
+      "groups": 8
+    },
+    "obobo": {
+      "images": 15,
+      "specimens": 1,
+      "groups": 4
+    },
+    "okobo": {
+      "images": 19,
+      "specimens": 1,
+      "groups": 4
+    },
+    "oporoporo": {
+      "images": 58,
+      "specimens": 3,
+      "groups": 10
+    },
+    "oro": {
+      "images": 18,
+      "specimens": 1,
+      "groups": 4
+    },
+    "osun": {
+      "images": 18,
+      "specimens": 1,
+      "groups": 4
+    },
+    "parapuru": {
+      "images": 46,
+      "specimens": 2,
+      "groups": 8
+    },
+    "teak": {
+      "images": 24,
+      "specimens": 2,
+      "groups": 6
+    }
+  }
+}
