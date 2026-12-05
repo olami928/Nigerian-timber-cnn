@@ -281,17 +281,23 @@ def run(args):
             raise ValueError("Run configuration changed; start a new run directory.")
     else:
         save_json(metadata_path, record)
-    if args.evaluate_test and not (run_dir / "validation" / "metrics.json").is_file():
+    validation_done = (run_dir / "validation" / "metrics.json").is_file()
+    if args.evaluate_test and not validation_done:
         raise ValueError("Validate and select this run before accessing test photos.")
-    if not args.evaluate_test and (run_dir / "model.joblib").exists():
-        raise FileExistsError("Completed training exists. Use --evaluate-test or a new run.")
+    if not args.evaluate_test and validation_done:
+        raise FileExistsError("Validation already completed. Use a new run or --evaluate-test.")
+    if args.evaluate_test and (run_dir / "test" / "metrics.json").is_file():
+        raise FileExistsError("Final test already completed; do not repeat model selection.")
 
     encoder, transform = make_encoder(
         args.architecture, VARIANTS[args.variant][2],
         args.preprocessing, args.threads)
     cache = run_dir / "feature_cache"
     cache.mkdir(exist_ok=True)
-    roles = ("test",) if args.evaluate_test else ("train", "val")
+    model_path = run_dir / "model.joblib"
+    roles = ("test",) if args.evaluate_test else (
+        ("val",) if model_path.is_file() else ("train", "val")
+    )
     dataset = {}
     for role in roles:
         subrows = [r for r in split if r["role"] == role]
@@ -305,8 +311,12 @@ def run(args):
                 print(f"CPU feature extraction: {role} {i}/{len(subrows)}", flush=True)
         dataset[role] = (subrows, np.stack(vectors, axis=0))
     if args.evaluate_test:
-        classifier = joblib.load(run_dir / "model.joblib")
+        classifier = joblib.load(model_path)
         out_role = "test"
+    elif model_path.is_file():
+        # Interrupted after fitting: recover the finished model and validate it.
+        classifier = joblib.load(model_path)
+        out_role = "val"
     else:
         from threadpoolctl import threadpool_limits
         train_rows, train_features = dataset["train"]
@@ -317,12 +327,13 @@ def run(args):
                 LogisticRegression(max_iter=300, class_weight="balanced",
                                    solver="lbfgs", random_state=42))
             classifier.fit(train_features, labels)
-        joblib.dump(classifier, run_dir / "model.joblib")
+        # Write atomically so interrupted serialization never corrupts a model.
+        temporary_model_path = run_dir / "model.joblib.tmp"
+        joblib.dump(classifier, temporary_model_path)
+        os.replace(temporary_model_path, model_path)
         out_role = "val"
     out = run_dir / ("test" if args.evaluate_test else "validation")
-    if out.exists():
-        raise FileExistsError(f"Evaluation directory already exists: {out}")
-    out.mkdir()
+    out.mkdir(exist_ok=True)
     subset, features = dataset[out_role]
     predicted = classifier.predict(features)
     save_predictions(out / "predictions.csv", subset, predicted, classes)
