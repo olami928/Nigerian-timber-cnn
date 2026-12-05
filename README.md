@@ -1,6 +1,6 @@
 # Nigerian Timber ID
 
-A research prototype for identifying 29 Nigerian timber species from photographs of **transverse (cut end-grain)** wood surfaces, built as a Master's thesis project at the University of Ibadan.
+A research prototype for identifying 29 Nigerian timber species from photographs of **transverse (cut end-grain)** wood surfaces, developed as undergraduate final-year research at the University of Ibadan.
 
 - **Primary model**: ShuffleNetV2 (~1.5M parameters, ~6 MB ONNX export)
 - **Comparison model**: ResNet18 (~11.3M parameters)
@@ -93,6 +93,10 @@ The website prominently displays this limitation on the Identify screen.
 ```
 
 ---
+
+## Held-out-photo experiments
+
+The owner-approved [photo-level protocol](docs/photo-level-protocol.md) reports 29-class coverage, exact-hash checks and specimen overlap. Open the [mobile training notebook](notebooks/mobile_training.ipynb) in Colab from Android to verify Drive images and run controlled baseline experiments. Historical specimen-level results remain reported separately.
 
 ## How the Model Works
 
@@ -267,9 +271,9 @@ tests/test_train.py    - Training pipeline (13 tests)
 
 ## Thesis Context
 
-**Thesis**: *Evaluation of Machine Learning Adaptability as an Image-Based Tool for Identifying Nigerian Timber Species and Probable End-Uses*
+**Approved research topic** — *Image-Based Identification of Commercial Timber Species and Their Probable End-Uses in Ibadan Wood Markets Using Transfer Learning*
 
-**Owner**: Dimeji (Alabi Oladimeji Taofeek), B.Sc. Wood Products Engineering, University of Ibadan
+**Owner**: Dimeji (Alabi Oladimeji Taofeek), B.Sc. Wood and Biomaterials Engineering, University of Ibadan
 
 **Species names follow**: Keay (1989), *Trees of Nigeria*
 
