@@ -1,0 +1,34 @@
+name: Protocol A metadata checks
+on:
+  pull_request:
+    paths:
+      - 'src/image_split.py'
+      - 'tests/test_image_split.py'
+      - 'data/manifest.csv'
+      - 'configs/species.csv'
+      - 'experiments/protocol-a/**'
+      - '.github/workflows/protocol-a.yml'
+  workflow_dispatch:
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_image_split.py -v
+      - name: Regenerate and verify the frozen metadata snapshot
+        run: |
+          python -m src.image_split --manifest data/manifest.csv --species configs/species.csv --seed 42 --output-dir /tmp/protocol-a
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          expected = Path("experiments/protocol-a/seed-42")
+          actual = Path("/tmp/protocol-a")
+          with (actual / "assignments.csv").open() as generated, (expected / "assignments.csv").open() as frozen:
+              assert [(r["path"], r["role"]) for r in csv.DictReader(generated)] == [
+                  (r["path"], r["role"]) for r in csv.DictReader(frozen)]
+          assert (actual / "audit.json").read_bytes() == (expected / "audit.json").read_bytes()
+          PY
