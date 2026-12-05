@@ -101,7 +101,7 @@ def resolve_photo(row: dict, dataset_root: Path) -> Path:
 def make_encoder(architecture: str, input_size: int, preprocessing: str, threads: int):
     """Return a frozen ImageNet encoder and per-patch transform, always on CPU."""
     import torch
-    from PIL import ImageOps
+    from PIL import Image, ImageOps
     from torchvision import models, transforms
 
     torch.set_num_threads(threads)
@@ -120,7 +120,7 @@ def make_encoder(architecture: str, input_size: int, preprocessing: str, threads
     if preprocessing == "pad":
         geometry = transforms.Lambda(
             lambda image: ImageOps.pad(image, (input_size, input_size),
-                                       method=__import__("PIL").Image.Resampling.BILINEAR,
+                                       method=Image.Resampling.BILINEAR,
                                        color=(0, 0, 0)))
     elif preprocessing == "stretch":
         geometry = transforms.Resize((input_size, input_size))
