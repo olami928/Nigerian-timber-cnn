@@ -23,7 +23,7 @@ The main image-level split has **630 train / 133 validation / 137 test original 
 
 ## Run on a CPU cloud machine
 
-Use any Python CPU runtime with sufficient memory and storage, for example a **Kaggle CPU notebook** with a private uploaded Kaggle Dataset, an authorised cloud CPU VM, or another hosted Jupyter CPU environment. Running this code does **not** require Colab. Google Drive's original image folder must be made accessible to that environment; this script does not transfer private data itself. Check free-tier quotas and permitted dataset access before attempting large runs.
+Start with the version-controlled [Android Kaggle CPU launcher](../notebooks/kaggle_cpu_training.ipynb) and [setup guide](kaggle-cpu-android.md): it can authenticate privately to the already existing Drive photo folder and copy verified photographs **cloud-to-cloud**, with no download to the Android device. Other authorised CPU hosts are also supported. Running this code does **not** require Colab. Google Drive's original image folder must be made accessible to that environment; this script does not transfer private data itself. Check free-tier quotas and permitted dataset access before attempting large runs.
 
 From a GitHub checkout of this branch, with dependencies from `requirements.txt` installed, first run the metadata-only check:
 
