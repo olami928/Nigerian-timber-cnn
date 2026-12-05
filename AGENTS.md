@@ -1,5 +1,7 @@
 # Timber ID project: instructions for coding agents
 
+The owner’s updated decision in [Issue #1](https://github.com/olami928/Nigerian-timber-cnn/issues/1) authorises a separate class-stratified original-photo study and controlled patch ablations. For this study, follow [the photo-level protocol](docs/photo-level-protocol.md). The historical phase, split, and architecture rules below describe the original study. Preserve its results and artifacts.
+
 The full instructions are in @AGENT_BRIEF_timber_id.md. Read that file completely before doing anything.
 
 Short rules (the brief has the detail):

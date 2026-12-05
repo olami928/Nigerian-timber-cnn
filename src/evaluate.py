@@ -204,10 +204,15 @@ def predict_test_images(
     num_workers: int,
     tta_views: Sequence[str] = (),
     aggregation: str = "majority",
+    *,
+    grid_rows: int = 6,
+    grid_cols: int = 8,
+    image_size: int = 112,
 ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Run patch inference and return image-level and patch-level predictions."""
     label_to_idx = {name: index for index, name in enumerate(class_names)}
-    dataset = PatchEvaluationDataset(images, label_to_idx)
+    patches_per_image = grid_rows * grid_cols
+    dataset = PatchEvaluationDataset(images, label_to_idx, image_size, grid_rows, grid_cols)
     loader = DataLoader(
         dataset,
         batch_size=batch_size,
@@ -229,14 +234,14 @@ def predict_test_images(
     patch_probabilities = np.concatenate(all_probabilities, axis=0)
     patch_labels = np.concatenate(all_labels)
     patch_image_indices = np.concatenate(all_image_indices)
-    expected_count = len(images) * 48
+    expected_count = len(images) * patches_per_image
     if len(patch_probabilities) != expected_count:
         raise RuntimeError(
             f"Model returned {len(patch_probabilities)} patch predictions; "
             f"expected {expected_count}."
         )
     image_probabilities = patch_probabilities.reshape(
-        len(images), 48, len(class_names)
+        len(images), patches_per_image, len(class_names)
     )
     aggregated = [
         aggregate_probabilities(probabilities, class_names, mode=aggregation)
@@ -256,8 +261,8 @@ def predict_test_images(
             **result,
         }
         image_rows.append(base)
-        start = image_index * 48
-        end = start + 48
+        start = image_index * patches_per_image
+        end = start + patches_per_image
         per_patch_probabilities = patch_probabilities[start:end]
         per_patch_predictions = per_patch_probabilities.argmax(axis=1)
         for patch_index, predicted_index in enumerate(per_patch_predictions):
@@ -273,12 +278,12 @@ def predict_test_images(
                 }
             )
     if not np.all(patch_labels == np.repeat(
-        images["species"].map(label_to_idx).to_numpy(), 48
+        images["species"].map(label_to_idx).to_numpy(), patches_per_image
     )):
         raise RuntimeError("Patch labels do not match their source image labels.")
     if not np.array_equal(
         patch_image_indices,
-        np.repeat(np.arange(len(images)), 48),
+        np.repeat(np.arange(len(images)), patches_per_image),
     ):
         raise RuntimeError("Patch ordering does not match image ordering.")
     return image_rows, patch_rows
