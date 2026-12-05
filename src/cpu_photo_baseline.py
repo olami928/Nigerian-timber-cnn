@@ -224,6 +224,14 @@ def score(rows, predictions, classes):
 
 
 def run(args):
+    split = read_csv(args.split)
+    species = read_csv(args.species)
+    classes = [r["slug"] for r in sorted(species, key=lambda x: int(x["id"]))]
+    report = check_split(split, classes)
+    if args.audit_only:
+        print(json.dumps(report, indent=2))
+        return
+
     import importlib.metadata
     import joblib
     import numpy as np
@@ -232,13 +240,6 @@ def run(args):
     from sklearn.preprocessing import StandardScaler
     from src.validate_images import validate
 
-    split = read_csv(args.split)
-    species = read_csv(args.species)
-    classes = [r["slug"] for r in sorted(species, key=lambda x: int(x["id"]))]
-    report = check_split(split, classes)
-    if args.audit_only:
-        print(json.dumps(report, indent=2))
-        return
     if args.dataset_root is None or args.run_dir is None:
         raise ValueError("--dataset-root and --run-dir required for training/testing.")
 
